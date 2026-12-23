@@ -1,19 +1,11 @@
 ---
 layout: default
 ---
-
-<article class="post-container post-container--single" itemscope itemtype="http://schema.org/BlogPosting">
-  <header class="post-header">
-    <div class="post-meta">
-      <time datetime="{{page.date | date: date_to_xmlschema}}" itemprop="datePublished" class="post-meta__date date">{{page.date | date: "%F"}}</time> &#8226; <span class="post-meta__tags tags">{{page.tags | join:' '}}</span>
-    </div>
-    <h1 class="post-title">{{ page.title }}</h1>
-  </header>
-
-  <section class="post">
-    {{ content }}
-  </section>
+<article class="post">
+  <h1>{{ page.title }}</h1>
+  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>{% if page.tags %} · {{ page.tags | join: " " }}{% endif %}</p>
+  <div class="post-body">
+  {{ content }}
+  </div>
+  <p class="back"><a href="{{ '/' | relative_url }}">← 返回列表</a></p>
 </article>
-
-<!--{% include read-more.html %}
-{% include comments.html %}-->

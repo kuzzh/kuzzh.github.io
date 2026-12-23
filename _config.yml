@@ -1,7 +1,6 @@
 # Basic
 title: zzh's blog
 subtitle: 生活/技术
-welcome_message: 
 description: 愿无岁月可回首
 creator: <a href="https://kuzzh.github.io">@kuzzh</a>
 
@@ -12,25 +11,12 @@ permalink: /:year/:month/:title/
 # Format
 highlighter: rouge
 
-# supported colors: blue, green, purple, red, orange or slate. If you need clear, leave it empty.
-cover_color: blue
-
-# The blog button should not be removed.
-blog_button:
-    title: 博客
-    description: 访问博客
-
-# Navigation buttons in the front page.
+# Navigation links in the site header.
 nav:
     - {title: 游戏, description: 使用 HTML 5 写的小游戏 , url: 'https://kuzzh.github.io/2018/12/html5-game/'}
     - {title: 天线图鉴, description: 常见天线类型实物照片与简要介绍, url: 'https://kuzzh.github.io/antennas/'}
     - {title: 关于, description: 关于这个网站, url: 'https://kuzzh.github.io'}
     # - {title: Another Button, description: A button, url: 'http://example.com'}
-
-# Pagination
-plugins: [jekyll-paginate]
-paginate: 10
-paginate_path: "page/:num/"
 
 # Comment
 comment:
