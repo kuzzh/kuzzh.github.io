@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>常见天线类型图鉴</title>
+<style>
+  :root {
+    --paper: #faf8f3;
+    --card: #ffffff;
+    --ink: #182230;
+    --muted: #5b6572;
+    --line: #e4dfd1;
+    --accent: #9a3412;
+    --accent-soft: #f6e8df;
+    --serif: "Source Han Serif SC", "Songti SC", "Noto Serif SC", serif;
+    --sans: -apple-system, "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px 72px; }
+
+  header.masthead { padding: 56px 0 8px; }
+  .kicker {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--accent); font-size: 13px; letter-spacing: .18em; font-weight: 600;
+  }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h1 {
+    font-family: var(--serif); font-size: clamp(34px, 5vw, 52px);
+    margin: 14px 0 10px; letter-spacing: .02em; line-height: 1.25;
+  }
+  .lede { margin: 0; max-width: 44em; color: var(--muted); font-size: 16px; }
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 8px 28px;
+    margin-top: 20px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    font-size: 14px; color: var(--muted);
+  }
+  .facts b { color: var(--ink); }
+
+  nav.filters {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 14px 0; margin-top: 8px;
+    background: var(--paper);
+  }
+  nav.filters button {
+    font: inherit; font-size: 14px; cursor: pointer;
+    padding: 6px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  }
+  nav.filters button:hover { border-color: var(--accent); color: var(--accent); }
+  nav.filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  nav.filters button:focus-visible, .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  section.family { margin-top: 40px; }
+  section.family > h2 {
+    font-family: var(--serif); font-size: 24px; margin: 0 0 4px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  section.family > h2 .en { font-family: var(--sans); font-size: 13px; letter-spacing: .12em; color: var(--muted); font-weight: 500; }
+  section.family > p.family-note { margin: 0 0 20px; color: var(--muted); font-size: 14px; max-width: 46em; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+    overflow: hidden; cursor: pointer; text-align: left; padding: 0; font: inherit; color: inherit;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { border-color: #cbbfa8; box-shadow: 0 8px 24px rgba(24, 34, 48, .08); }
+  .card figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #eee; }
+  .card figure img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .body { padding: 16px 20px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card .head { display: flex; align-items: baseline; gap: 10px; }
+  .card .num { font-family: var(--serif); color: var(--accent); font-size: 15px; }
+  .card h3 { font-family: var(--serif); font-size: 19px; margin: 0; line-height: 1.4; }
+  .card .en { color: var(--muted); font-size: 12.5px; letter-spacing: .04em; }
+  .card p.intro { margin: 0; font-size: 14.5px; color: #33404f; flex: 1; }
+  .card .meta { font-size: 13px; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 5px 10px; }
+  .card figcaption { font-size: 12px; color: var(--muted); }
+
+  .card.center-photo figure img { object-position: center 32%; }
+
+  section.compare { margin-top: 64px; }
+  section.compare h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 16px; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14px; }
+  th, td { padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: #f3efe4; font-weight: 600; white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+
+  footer { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 24px; font-size: 13px; color: var(--muted); }
+  footer h2 { font-family: var(--serif); font-size: 18px; color: var(--ink); margin: 0 0 12px; }
+  footer .credits { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 6px 32px; margin: 0; padding: 0; list-style: none; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer .note { margin-top: 16px; }
+
+  dialog#detail {
+    border: 1px solid var(--line); border-radius: 8px; padding: 0;
+    width: min(880px, 94vw); max-height: 92vh; overflow: auto; background: var(--card); color: var(--ink);
+  }
+  dialog#detail::backdrop { background: rgba(24, 34, 48, .55); }
+  dialog#detail .d-figure { margin: 0; }
+  dialog#detail .d-figure img { width: 100%; max-height: 52vh; object-fit: cover; display: block; background: #eee; }
+  dialog#detail .d-body { padding: 22px 28px 28px; }
+  dialog#detail h3 { font-family: var(--serif); font-size: 24px; margin: 0 0 2px; }
+  dialog#detail .d-en { color: var(--muted); font-size: 13px; }
+  dialog#detail p { font-size: 15.5px; color: #33404f; }
+  dialog#detail .d-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  dialog#detail .d-meta span { background: var(--accent-soft); color: var(--accent); font-size: 13px; padding: 4px 12px; border-radius: 999px; }
+  dialog#detail .d-source { font-size: 13px; color: var(--muted); }
+  dialog#detail .d-source a { color: var(--accent); }
+  dialog#detail .d-close {
+    position: absolute; top: 12px; right: 12px;
+    font: inherit; font-size: 14px; cursor: pointer;
+    background: rgba(24, 34, 48, .78); color: #fff; border: none; border-radius: 999px; padding: 6px 14px;
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px 56px; }
+    header.masthead { padding-top: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="kicker">无线电图鉴 · ANTENNAS</div>
+    <h1>常见天线类型图鉴</h1>
+    <p class="lede">天线是把电流变成电磁波、再把电磁波变回电流的接口。同一波段里，形状决定方向性、带宽与极化——这页按结构家族选了 12 种最常见的天线，外加拉杆、磁吸两种移动台常见形态，每种配一张实物照片和一段简要介绍。</p>
+    <div class="facts">
+      <span><b>14</b> 种典型天线</span>
+      <span><b>5</b> 个家族（含移动台形态）</span>
+      <span>全向与定向、窄带与宽带对照</span>
+      <span>图片来源：Wikimedia Commons 实物照片</span>
+    </div>
+  </header>
+
+  <nav class="filters" aria-label="按家族筛选">
+    <button type="button" data-filter="all" class="active">全部</button>
+    <button type="button" data-filter="wire">线天线</button>
+    <button type="button" data-filter="array">阵列天线</button>
+    <button type="button" data-filter="planar">贴片与缝隙</button>
+    <button type="button" data-filter="aperture">口径与反射面</button>
+    <button type="button" data-filter="mobile">移动台形态</button>
+  </nav>
+
+  <!-- 线天线 -->
+  <section class="family" data-family="wire">
+    <h2>线天线 <span class="en">WIRE ANTENNAS</span></h2>
+    <p class="family-note">半径远小于波长的导线或金属棒。结构最简单，常作其他天线的单元。</p>
+    <div class="grid">
+
+      <button type="button" class="card" data-kind="全向辐射面 · 线极化" data-band="谐振窄带" data-use="广播、电视、业余电台" data-source="https://commons.wikimedia.org/wiki/File:Half_%E2%80%93_Wave_Dipole.jpg" data-credit="Schwarzbeck Mess-Elektronik（CC BY-SA 3.0）">
+        <figure><img src="assets/dipole.jpg" alt="半波偶极子天线实物" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">01</span><h3>半波偶极子</h3></div>
+          <span class="en">HALF-WAVE DIPOLE</span>
+          <p class="intro">两根等长金属振子同轴排列，总长约半个波长，中心馈电。增益约 2.15 dBi，辐射方向图在振子轴向为零、垂直方向最强。它是天线分析的基准，八木、对数周期等阵列都以它为基本单元。</p>
+          <span class="meta">全向（轴向零辐射） · 线极化 · 谐振窄带</span>
+          <figcaption>测量用半波偶极子实物</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card center-photo" data-kind="水平面全向 · 垂直极化" data-band="谐振窄带（λ/4）" data-use="车载台、基站、广播发射" data-source="https://commons.wikimedia.org/wiki/File:2008-07-28_Mast_radiator.jpg" data-credit="Ildar Sagdejev（CC BY-SA 4.0）">
+        <figure><img src="assets/monopole.jpg" alt="拉线桅杆单极子辐射塔" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">02</span><h3>单极子 / 鞭状天线</h3></div>
+          <span class="en">MONOPOLE / WHIP</span>
+          <p class="intro">一根直立振子配地面或机壳作镜像，电长度只需四分之一波长。水平面全向辐射、体积小、安装方便，是移动电台、车载台和广播发射塔的经典形态；馈电点附近的地网质量直接决定效率。</p>
+          <span class="meta">水平面全向 · 垂直极化 · 需地面作镜像</span>
+          <figcaption>拉线桅杆构成的单极子辐射塔</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card" data-kind="双向 8 字 · 磁场响应" data-band="高 Q 窄带" data-use="AM 收音、测向、RFID" data-source="https://commons.wikimedia.org/wiki/File:MF_Loop_antenna.jpg" data-credit="Chrumps（CC BY-SA 4.0）">
+        <figure><img src="assets/loop.jpg" alt="中波环形天线实物" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">03</span><h3>环形天线</h3></div>
+          <span class="en">LOOP ANTENNA</span>
+          <p class="intro">导体弯成圆环。周长远小于波长时等效为磁偶极子，方向图为双向 8 字，对电场噪声不敏感，收音机的磁棒天线即属此类；周长接近一个波长时成为谐振环，增益和带宽都更高。</p>
+          <span class="meta">双向 8 字 · 磁响应 · 高 Q 窄带</span>
+          <figcaption>中波段环形接收天线</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card" data-kind="轴向端射 · 圆极化" data-band="宽带（约 1.5:1）" data-use="卫星地面站、航天测控" data-source="https://commons.wikimedia.org/wiki/File:Traqueur_acquisition.JPG" data-credit="Kingbastard（CC BY-SA 3.0）">
+        <figure><img src="assets/helical.jpg" alt="卫星跟踪用轴向模螺旋天线阵实物" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">04</span><h3>螺旋天线</h3></div>
+          <span class="en">HELICAL ANTENNA</span>
+          <p class="intro">导线绕成螺旋，轴向模式辐射圆极化波，增益随圈数增加。圆极化让它在目标姿态旋转时仍能保持通信，因此卫星地面站和航天测控常用它做跟踪与遥测链路。</p>
+          <span class="meta">轴向定向 · 圆极化 · 宽带</span>
+          <figcaption>卫星跟踪用轴向模螺旋天线阵</figcaption>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- 阵列天线 -->
+  <section class="family" data-family="array">
+    <h2>阵列天线 <span class="en">ANTENNA ARRAYS</span></h2>
+    <p class="family-note">多个单元按规律排列，利用叠加原理把能量集中到期望方向、或用相位控制波束。</p>
+    <div class="grid">
+
+      <button type="button" class="card" data-kind="强定向端射 · 线极化" data-band="窄带" data-use="屋顶电视、长距离通信" data-source="https://commons.wikimedia.org/wiki/File:Yagi-Uda_antenna.JPG" data-credit="Mk2010（CC BY-SA 3.0）">
+        <figure><img src="assets/yagi.jpg" alt="屋顶电视接收用八木-宇田天线实物" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">05</span><h3>八木-宇田天线</h3></div>
+          <span class="en">YAGI-UDA</span>
+          <p class="intro">一个有源偶极子加后方反射器、前方多根引向器，寄生耦合把波束压向前方，增益可达 10 dBi 以上。结构简单牢固，是屋顶电视天线和业余无线电定向通信的经典选择，代价是频带窄。</p>
+          <span class="meta">强定向 · 线极化 · 高增益窄带</span>
+          <figcaption>屋顶电视接收用的八木-宇田天线</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card" data-kind="定向端射 · 线极化" data-band="超宽带（多倍频程）" data-use="电视天线、监测测向接收" data-source="https://commons.wikimedia.org/wiki/File:LPDA-Antenna.jpg" data-credit="BAZ Antennas（CC BY-SA 3.0）">
+        <figure><img src="assets/logperiodic.jpg" alt="对数周期偶极阵列天线实物" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">06</span><h3>对数周期天线</h3></div>
+          <span class="en">LOG-PERIODIC DIPOLE ARRAY</span>
+          <p class="intro">一组长度递增的偶极子按对数周期排列，每个频率总在尺寸相当的那对振子上谐振，因此方向图、增益和阻抗在很宽频带内基本不变。增益不如八木，但一副天线覆盖数个倍频程，适合监测和综合接收。</p>
+          <span class="meta">定向 · 线极化 · 超宽带</span>
+          <figcaption>对数周期偶极阵列天线</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card" data-kind="电子扫描 · 可多波束" data-band="由单元决定，可宽带" data-use="雷达、卫星通信、6G 基站" data-source="https://commons.wikimedia.org/wiki/File:USS_Antietam-AN-SPY-1_Antenna.JPG" data-credit="RoyKabanlit（CC BY-SA 4.0）">
+        <figure><img src="assets/phased-array.jpg" alt="AN/SPY-1 舰载相控阵雷达阵面" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">07</span><h3>相控阵天线</h3></div>
+          <span class="en">PHASED ARRAY</span>
+          <p class="intro">许多单元规则排列，各通道用移相器控制相位，靠电控改变相位差实现快速波束扫描，无需转动天线。AN/SPY-1 用四面固定阵面同时跟踪数百个目标，是现代雷达的标志性构型。</p>
+          <span class="meta">电子扫描定向 · 可多波束</span>
+          <figcaption>AN/SPY-1 舰载相控阵雷达阵面</figcaption>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- 贴片与缝隙 -->
+  <section class="family" data-family="planar">
+    <h2>贴片与缝隙 <span class="en">PLANAR ANTENNAS</span></h2>
+    <p class="family-note">辐射体做进平面：印在介质板上，或在金属面上开缝。薄、轻、易共形。</p>
+    <div class="grid">
+
+      <button type="button" class="card" data-kind="半球向辐射 · 线/圆极化" data-band="窄带（单贴片）" data-use="手机、GPS、平板设备" data-source="https://commons.wikimedia.org/wiki/File:Feedingstrips.jpg" data-credit="Ulfbastel（CC BY-SA 3.0）">
+        <figure><img src="assets/patch.jpg" alt="印制在介质板上的微带贴片阵列及馈电网络" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">08</span><h3>微带贴片天线</h3></div>
+          <span class="en">MICROSTRIP PATCH</span>
+          <p class="intro">金属贴片印在介质基板上、背面覆接地板，靠同轴或微带线馈电。薄、轻、可弯曲共形、易批量印制，是手机与导航设备的首选内置天线；单贴片增益约 6 dBi 且带宽窄，常组阵使用。</p>
+          <span class="meta">低剖面 · 易共形 · 窄带</span>
+          <figcaption>印制微带贴片阵列与馈电网络</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card" data-kind="单侧定向（带腔体）· 线极化" data-band="窄带" data-use="雷达、广播、机体共形" data-source="https://commons.wikimedia.org/wiki/File:Slot_antenna_section3.jpg" data-credit="Ciacho5（Public domain）">
+        <figure><img src="assets/slot.jpg" alt="波导壁上的缝隙阵列特写" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">09</span><h3>缝隙天线</h3></div>
+          <span class="en">SLOT ANTENNA</span>
+          <p class="intro">在波导或金属平板上开一条窄缝，缝隙等效为磁流源向外辐射，与偶极子互补。开在波导壁、蒙皮或天线罩上时剖面极低，多个缝隙排成阵即为缝隙波导雷达天线，常见于舰载与机载雷达。</p>
+          <span class="meta">低剖面共形 · 线极化 · 窄带</span>
+          <figcaption>波导壁缝隙阵列内部特写</figcaption>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- 口径与反射面 -->
+  <section class="family" data-family="aperture">
+    <h2>口径与反射面 <span class="en">APERTURE &amp; REFLECTOR</span></h2>
+    <p class="family-note">靠口径面上的场分布形成波束。口径越大、工作频率越高，增益越高。</p>
+    <div class="grid">
+
+      <button type="button" class="card" data-kind="定向 · 线极化" data-band="宽带" data-use="抛物面馈源、雷达、测量标准" data-source="https://commons.wikimedia.org/wiki/File:Schwarzbeck_BBHA_9120_D.jpg" data-credit="Schwarzbeck Mess-Elektronik（CC BY-SA 3.0）">
+        <figure><img src="assets/horn.jpg" alt="宽带喇叭天线实物" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">10</span><h3>喇叭天线</h3></div>
+          <span class="en">HORN ANTENNA</span>
+          <p class="intro">波导末端逐渐张开成喇叭口，阻抗渐变匹配使增益达 15–25 dBi 且频带宽、结构简单无谐振。它很少单独部署，多作抛物面的馈源、雷达收发前端，以及实验室测量的标准天线。</p>
+          <span class="meta">定向 · 宽带 · 中等增益</span>
+          <figcaption>宽带测量喇叭天线（0.8–18 GHz）</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card" data-kind="笔形波束 · 双极化可调" data-band="由馈源决定" data-use="卫星通信、射电望远镜、雷达" data-source="https://commons.wikimedia.org/wiki/File:Erdfunkstelle_Raisting_2.jpg" data-credit="Richard Bartz（CC BY-SA 2.5）">
+        <figure><img src="assets/parabolic.jpg" alt="地球站抛物面天线实物" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">11</span><h3>抛物面天线</h3></div>
+          <span class="en">PARABOLIC REFLECTOR</span>
+          <p class="intro">馈源置于抛物面焦点，球面波经反射面变为平面波，增益随口径与频率增长，可达 50–60 dBi。口径越大波束越窄，是卫星通信、射电望远镜、雷达和点对点链路的主力构型。</p>
+          <span class="meta">笔形波束 · 极高增益</span>
+          <figcaption>地球站抛物面反射面天线</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card" data-kind="端射定向 · 线极化" data-band="超宽带（可达 10:1）" data-use="超宽带雷达、测向、EMC 测量" data-source="https://commons.wikimedia.org/wiki/File:Vivaldi-Antenna-Testing-In-Chamber.jpg" data-credit="FarField（CC BY-SA 4.0）">
+        <figure><img src="assets/vivaldi.jpg" alt="消声室内测试中的维瓦尔第天线" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">12</span><h3>维瓦尔第天线</h3></div>
+          <span class="en">VIVALDI (TAPERED SLOT)</span>
+          <p class="intro">平面渐变槽线，槽宽由窄渐宽实现超宽带匹配，波束从口径端射出，带宽可跨一个数量级。易印制、易组阵且极化纯净，广泛用于超宽带雷达、测向天线阵和电磁兼容测量。</p>
+          <span class="meta">端射定向 · 超宽带 · 渐变槽</span>
+          <figcaption>消声室中测试的维瓦尔第天线</figcaption>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- 移动台形态 -->
+  <section class="family" data-family="mobile">
+    <h2>移动台形态 <span class="en">HANDHELD &amp; VEHICLE FORMS</span></h2>
+    <p class="family-note">辐射原理仍是鞭状或贴片，但为手持与车载场景做了伸缩、磁吸底座等形态设计——日常最常打交道的一类。</p>
+    <div class="grid">
+
+      <button type="button" class="card" data-kind="水平面全向 · 垂直极化" data-band="谐振可调（伸缩选频）" data-use="收音机、手持台、便携设备" data-source="https://commons.wikimedia.org/wiki/File:DEGEN_DE-1129_(2)_closeup.jpg" data-credit="Mr. ちゅらさん（裁剪版 Chetvorno，CC BY-SA 4.0）">
+        <figure><img src="assets/telescopic.jpg" alt="收音机上完全拉伸开的拉杆鞭状天线" loading="lazy"></figure>
+        <div class="body">
+          <div class="head"><span class="num">13</span><h3>拉杆天线</h3></div>
+          <span class="en">TELESCOPIC WHIP</span>
+          <p class="intro">单极鞭状的伸缩版：多节金属杆套接，可拉长到四分之一或半波长谐振，也可缩短收纳。因长度即谐振频率，靠手动伸缩即可选频；倾斜角度还能改变方向与极化。收音机和手持电台的经典配置，缺点是易弯折、增益受机身地面限制。</p>
+          <span class="meta">全向 · 垂直极化 · 伸缩调谐、便于收纳</span>
+          <figcaption>收音机拉杆天线完全拉伸状态</figcaption>
+        </div>
+      </button>
+
+      <button type="button" class="card" data-kind="半球向（贴片）/ 全向（鞭状）" data-band="由内置单元决定" data-use="车载 GPS/4G 终端、车台" data-source="https://commons.wikimedia.org/wiki/File:GPS_Active_Antenna%22_(GPS_faol_antennasi.jpg" data-credit="Solijon Solayev（CC BY-SA 4.0）">
+        <figure><img src="assets/magnetic.jpg" alt="磁吸底座 GPS 有源天线外观与馈线" loading="lazy" style="object-position: 72% 42%"></figure>
+        <div class="body">
+          <div class="head"><span class="num">14</span><h3>吸附（磁吸底座）天线</h3></div>
+          <span class="en">MAGNETIC MOUNT ANTENNA</span>
+          <p class="intro">底部磁铁吸附在车顶或金属面上固定，免打孔、可拆移。内部多为陶瓷贴片加低噪放大器的有源天线（如照片中的 GPS 天线），或直接引出鞭状振子，靠车顶金属面作地网。车载定位、移动终端和车台的常见安装方式，离开金属面即明显失效。</p>
+          <span class="meta">磁吸免打孔固定 · 靠金属面作地网</span>
+          <figcaption>磁吸底座 GPS 有源天线及馈线</figcaption>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- 速查对比 -->
+  <section class="compare" data-screen-label="速查对比表">
+    <h2>速查对比</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>天线</th><th>方向性</th><th>带宽</th><th>典型用途</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>半波偶极子</td><td>全向（轴向零辐射）</td><td>窄带谐振</td><td>基准单元、广播电视</td></tr>
+          <tr><td>单极子 / 鞭状</td><td>水平面全向</td><td>窄带谐振</td><td>车载台、基站、广播发射塔</td></tr>
+          <tr><td>环形</td><td>双向 8 字</td><td>高 Q 窄带</td><td>AM 收音、测向、RFID</td></tr>
+          <tr><td>螺旋</td><td>轴向定向</td><td>宽带</td><td>卫星地面站、航天测控</td></tr>
+          <tr><td>八木-宇田</td><td>强定向</td><td>窄带</td><td>屋顶电视、长距离通信</td></tr>
+          <tr><td>对数周期</td><td>定向</td><td>超宽带</td><td>电视、监测测向接收</td></tr>
+          <tr><td>相控阵</td><td>电子扫描定向</td><td>由单元决定</td><td>雷达、卫星通信、基站</td></tr>
+          <tr><td>微带贴片</td><td>半球向</td><td>窄带</td><td>手机、GPS、平板设备</td></tr>
+          <tr><td>缝隙</td><td>定向（带腔体）</td><td>窄带</td><td>雷达、机体共形</td></tr>
+          <tr><td>喇叭</td><td>定向</td><td>宽带</td><td>馈源、测量标准</td></tr>
+          <tr><td>抛物面</td><td>笔形波束</td><td>由馈源决定</td><td>卫星站、射电望远镜、雷达</td></tr>
+        <tr><td>维瓦尔第</td><td>端射定向</td><td>超宽带</td><td>超宽带雷达、测向、EMC 测试</td></tr>
+        <tr><td>拉杆天线</td><td>水平面全向</td><td>伸缩调谐（谐振可调）</td><td>收音机、手持台、便携设备</td></tr>
+        <tr><td>吸附（磁吸）天线</td><td>半球向 / 全向（视内置）</td><td>由内置单元决定</td><td>车载 GPS/4G 终端、车台</td></tr>
+      </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <h2>图片致谢</h2>
+    <ul class="credits">
+      <li>半波偶极子 — <a href="https://commons.wikimedia.org/wiki/File:Half_%E2%80%93_Wave_Dipole.jpg">Schwarzbeck Mess-Elektronik, CC BY-SA 3.0</a></li>
+      <li>单极子辐射塔 — <a href="https://commons.wikimedia.org/wiki/File:2008-07-28_Mast_radiator.jpg">Ildar Sagdejev, CC BY-SA 4.0</a></li>
+      <li>环形天线 — <a href="https://commons.wikimedia.org/wiki/File:MF_Loop_antenna.jpg">Chrumps, CC BY-SA 4.0</a></li>
+      <li>螺旋天线阵 — <a href="https://commons.wikimedia.org/wiki/File:Traqueur_acquisition.JPG">Kingbastard, CC BY-SA 3.0</a></li>
+      <li>八木-宇田 — <a href="https://commons.wikimedia.org/wiki/File:Yagi-Uda_antenna.JPG">Mk2010, CC BY-SA 3.0</a></li>
+      <li>对数周期 — <a href="https://commons.wikimedia.org/wiki/File:LPDA-Antenna.jpg">BAZ Antennas, CC BY-SA 3.0</a></li>
+      <li>相控阵（AN/SPY-1） — <a href="https://commons.wikimedia.org/wiki/File:USS_Antietam-AN-SPY-1_Antenna.JPG">RoyKabanlit, CC BY-SA 4.0</a></li>
+      <li>微带贴片 — <a href="https://commons.wikimedia.org/wiki/File:Feedingstrips.jpg">Ulfbastel, CC BY-SA 3.0</a></li>
+      <li>缝隙阵列 — <a href="https://commons.wikimedia.org/wiki/File:Slot_antenna_section3.jpg">Ciacho5, Public domain</a></li>
+      <li>喇叭 — <a href="https://commons.wikimedia.org/wiki/File:Schwarzbeck_BBHA_9120_D.jpg">Schwarzbeck Mess-Elektronik, CC BY-SA 3.0</a></li>
+      <li>抛物面 — <a href="https://commons.wikimedia.org/wiki/File:Erdfunkstelle_Raisting_2.jpg">Richard Bartz, CC BY-SA 2.5</a></li>
+      <li>维瓦尔第 — <a href="https://commons.wikimedia.org/wiki/File:Vivaldi-Antenna-Testing-In-Chamber.jpg">FarField, CC BY-SA 4.0</a></li>
+      <li>拉杆（伸缩鞭） — <a href="https://commons.wikimedia.org/wiki/File:DEGEN_DE-1129_(2)_closeup.jpg">Mr. ちゅらさん（裁剪版 Chetvorno）, CC BY-SA 4.0</a></li>
+      <li>磁吸底座天线 — <a href="https://commons.wikimedia.org/wiki/File:GPS_Active_Antenna%22_(GPS_faol_antennasi.jpg">Solijon Solayev, CC BY-SA 4.0</a></li>
+    </ul>
+    <p class="note">分类与文字依据：<a href="https://cloud.kepuchina.cn/newSearch/imgText?id=7211020314236182528">科普中国《无线世界的窗口——天线》</a>、<a href="https://www.eepw.com.cn/article/202408/461983.htm">EEPW 天线类型综述</a>、各天线维基百科条目。图片为 Wikimedia Commons 授权照片，已下载至本地 <code>assets/</code> 目录以便离线浏览。</p>
+  </footer>
+
+</div>
+
+<dialog id="detail" aria-labelledby="d-title">
+  <button type="button" class="d-close" id="d-close">关闭</button>
+  <figure class="d-figure"><img id="d-img" src="" alt=""></figure>
+  <div class="d-body">
+    <h3 id="d-title"></h3>
+    <div class="d-en" id="d-en"></div>
+    <div class="d-meta" id="d-meta"></div>
+    <p id="d-intro"></p>
+    <p class="d-source" id="d-source"></p>
+  </div>
+</dialog>
+
+<script>
+  var chips = document.querySelectorAll("nav.filters button");
+  var sections = document.querySelectorAll("section.family");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      var f = chip.getAttribute("data-filter");
+      sections.forEach(function (sec) {
+        sec.classList.toggle("hidden", f !== "all" && sec.getAttribute("data-family") !== f);
+      });
+    });
+  });
+
+  var dialog = document.getElementById("detail");
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      var img = card.querySelector("img");
+      var title = card.querySelector("h3").textContent;
+      document.getElementById("d-img").src = img.getAttribute("src");
+      document.getElementById("d-img").alt = img.getAttribute("alt");
+      document.getElementById("d-title").textContent = title;
+      document.getElementById("d-en").textContent = card.querySelector(".en").textContent;
+      document.getElementById("d-intro").textContent = card.querySelector(".intro").textContent;
+      document.getElementById("d-meta").innerHTML =
+        "<span>" + card.getAttribute("data-kind") + "</span>" +
+        "<span>" + card.getAttribute("data-band") + "</span>" +
+        "<span>" + card.getAttribute("data-use") + "</span>";
+      document.getElementById("d-source").innerHTML =
+        "图片：<a href=\"" + card.getAttribute("data-source") + "\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a> · " +
+        card.getAttribute("data-credit");
+      dialog.showModal();
+    });
+  });
+  document.getElementById("d-close").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (e) {
+    var r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+</script>
+</body>
+</html>
